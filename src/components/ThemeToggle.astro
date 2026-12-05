@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  class="inline-flex size-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-fg hover:text-fg"
+  aria-label="Cambiar entre tema claro y oscuro"
+  title="Cambiar tema"
+>
+  <Icon name="moon" class="size-4.5 dark:hidden" />
+  <Icon name="sun" class="hidden size-4.5 dark:block" />
+</button>
+
+<script>
+  const root = document.documentElement;
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = root.classList.contains('dark') ? 'light' : 'dark';
+      root.classList.toggle('dark', next === 'dark');
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // Sin storage (modo privado, cookies bloqueadas): el cambio dura hasta recargar.
+      }
+    });
+  });
+</script>

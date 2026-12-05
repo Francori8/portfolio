@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title={`Página no encontrada — ${site.name}`} noindex>
+  <main id="contenido" class="mx-auto flex min-h-dvh max-w-4xl flex-col justify-center px-5 sm:px-8">
+    <p class="text-sm text-subtle">Error 404</p>
+    <h1 class="mt-2 font-serif text-4xl font-medium tracking-tight sm:text-5xl">Esta página no existe.</h1>
+    <p class="mt-4 text-lg text-muted">Puede que el enlace esté roto o que la página se haya movido.</p>
+    <p class="mt-8"><a href="/" class="btn-primary">Volver al inicio</a></p>
+  </main>
+</BaseLayout>

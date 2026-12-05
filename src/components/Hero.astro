@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section aria-labelledby="hero-title" class="mx-auto max-w-4xl px-5 pt-10 pb-16 sm:px-8 sm:pt-20 sm:pb-24">
+  <h1 id="hero-title" class="font-serif text-5xl font-medium tracking-tight sm:text-7xl">
+    {site.name}
+  </h1>
+  <p class="mt-2 font-serif text-2xl text-muted italic sm:mt-3 sm:text-3xl">{site.role}</p>
+
+  <div class="mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-pretty sm:mt-10">
+    <p>{site.bio}</p>
+    <p class="text-muted">{site.about}</p>
+  </div>
+
+  <div class="mt-9 flex flex-wrap gap-3">
+    <a href="#contacto" class="btn-primary">
+      <Icon name="mail" />
+      Escribime
+    </a>
+    <a href={site.links.github} class="btn-outline" target="_blank" rel="noopener noreferrer">
+      <Icon name="github" />
+      GitHub
+    </a>
+    <a href={site.links.linkedin} class="btn-outline" target="_blank" rel="noopener noreferrer">
+      <Icon name="linkedin" />
+      LinkedIn
+    </a>
+  </div>
+</section>

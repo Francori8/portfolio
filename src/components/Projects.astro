@@ -1,0 +1,30 @@
+---
+import { featuredProjects, otherProjects } from '../data/projects';
+import FeaturedProject from './FeaturedProject.astro';
+import ProjectItem from './ProjectItem.astro';
+import Section from './Section.astro';
+---
+
+<Section id="proyectos" title="Proyectos">
+  <div class="divide-y divide-line">
+    {
+      featuredProjects.map((project) => (
+        <div class="py-10 first:pt-0 last:pb-0">
+          <FeaturedProject project={project} />
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<Section id="otros-proyectos" title="Otros proyectos">
+  <div class="divide-y divide-line">
+    {
+      otherProjects.map((project) => (
+        <div class="py-6 first:pt-0 last:pb-0">
+          <ProjectItem project={project} />
+        </div>
+      ))
+    }
+  </div>
+</Section>

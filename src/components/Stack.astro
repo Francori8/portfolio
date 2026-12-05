@@ -1,0 +1,17 @@
+---
+import { stack } from '../data/stack';
+import Section from './Section.astro';
+---
+
+<Section id="stack" title="Stack">
+  <dl class="grid gap-x-6 gap-y-2 sm:grid-cols-[10rem_1fr]">
+    {
+      stack.map((group) => (
+        <>
+          <dt class="text-subtle">{group.category}</dt>
+          <dd class="mb-3 leading-relaxed sm:mb-2">{group.items.join(', ')}</dd>
+        </>
+      ))
+    }
+  </dl>
+</Section>

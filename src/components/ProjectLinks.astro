@@ -1,0 +1,36 @@
+---
+import type { ProjectLink } from '../data/projects';
+import Icon from './Icon.astro';
+
+interface Props {
+  links: ProjectLink[];
+}
+
+const { links } = Astro.props;
+
+const iconFor = { demo: 'globe', repo: 'github', release: 'download', private: 'lock' } as const;
+---
+
+<ul class="flex flex-wrap items-center gap-2">
+  {
+    links.map((link) => (
+      <li>
+        {link.href ? (
+          <a href={link.href} class="group btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+            <Icon name={iconFor[link.kind]} />
+            {link.label}
+            <Icon
+              name="arrow-up-right"
+              class="text-subtle transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
+            />
+          </a>
+        ) : (
+          <span class="inline-flex items-center gap-1.5 px-1 text-[13px] text-subtle">
+            <Icon name={iconFor[link.kind]} class="size-3.5" />
+            {link.label}
+          </span>
+        )}
+      </li>
+    ))
+  }
+</ul>

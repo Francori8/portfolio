@@ -1,12 +1,21 @@
 ---
-import BtnNav from '../components/BtnNav.astro'
+import { nav } from '../data/site';
+import ThemeToggle from './ThemeToggle.astro';
 ---
-<header class="flex justify-center mt-5 ">
-  
-    <nav class="flex gap-x-4 text-center font-medium text-xs fixed z-10 bg-blue-900 px-2.5 py-1.5 rounded-xl">
-        <BtnNav href="/#experiencia" title="Experiencia"/>
-        <BtnNav href="/#proyectos" title="Proyectos"/>
-        <BtnNav href="/#estudios" title="Estudios Formales"/>
-        <BtnNav href="mailto:francoorizonte@gmail.com" title="Contacto"/>
-    </nav>
+
+<header class="mx-auto flex max-w-4xl items-center justify-between px-5 py-5 sm:px-8 sm:py-7">
+  <nav aria-label="Secciones">
+    <ul class="flex gap-5 text-sm text-muted sm:gap-7">
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} class="transition-colors hover:text-fg">
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <ThemeToggle />
 </header>

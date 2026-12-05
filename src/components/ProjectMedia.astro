@@ -1,0 +1,40 @@
+---
+/**
+ * Captura de un proyecto dentro de un marco simple (celular o pantalla).
+ * Sin `src` solo se dibuja en desarrollo, como recordatorio de dónde va la imagen.
+ */
+import type { ProjectMedia } from '../data/projects';
+
+interface Props {
+  media: ProjectMedia;
+}
+
+const { media } = Astro.props;
+const isPhone = media.frame === 'phone';
+---
+
+<figure class:list={['min-w-0', isPhone ? 'w-36 shrink-0 sm:w-44' : 'flex-1']}>
+  <div
+    class:list={[
+      'overflow-hidden border border-line-strong bg-surface',
+      isPhone ? 'aspect-9/19 rounded-[1.75rem] p-1' : 'aspect-video rounded-lg p-1',
+    ]}
+  >
+    {
+      media.src ? (
+        <img
+          src={media.src}
+          alt={media.alt}
+          loading="lazy"
+          decoding="async"
+          class:list={['size-full object-cover object-top', isPhone ? 'rounded-3xl' : 'rounded-md']}
+        />
+      ) : (
+        <div class:list={['grid size-full place-items-center border border-dashed border-line-strong p-3 text-center text-xs text-subtle', isPhone ? 'rounded-3xl' : 'rounded-md']}>
+          <span>Falta la captura: completá <code>src</code> en projects.ts</span>
+        </div>
+      )
+    }
+  </div>
+  <figcaption class="mt-2 text-sm text-subtle">{media.label}</figcaption>
+</figure>

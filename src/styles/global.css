@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+/* Dark mode driven by the `.dark` class on <html> (set before first paint in BaseLayout). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Tokens de color semánticos. Los componentes solo usan estos (bg-bg, text-fg,
+   border-line…), así que cambiar la paleta se hace acá y en ningún otro lado.
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --bg: #faf8f4;
+  --surface: #f2eee7;
+  --line: #e4dfd6;
+  --line-strong: #cbc4b8;
+  --fg: #1d1b18;
+  --muted: #57524a;
+  --subtle: #736d63;
+  --accent: #a1401c;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #161513;
+  --surface: #1f1d1a;
+  --line: #2e2b27;
+  --line-strong: #47423b;
+  --fg: #ece7df;
+  --muted: #b0a99e;
+  --subtle: #8e877c;
+  --accent: #e8946a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+}
+
+@theme {
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader Variable', ui-serif, Georgia, 'Times New Roman', serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Link de texto subrayado; el acento aparece recién al pasar el mouse. */
+@utility link {
+  @apply underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+}
+
+/* Botones. Como son utilidades, las clases sueltas (px-3, text-xs…) las pisan. */
+@utility btn {
+  @apply inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors duration-200 active:translate-y-px [&_svg]:size-4 [&_svg]:shrink-0;
+}
+
+@utility btn-primary {
+  @apply btn border-fg bg-fg text-bg hover:border-accent hover:bg-accent;
+}
+
+@utility btn-outline {
+  @apply btn border-line-strong text-fg hover:border-fg hover:bg-surface;
+}
+
+@utility btn-sm {
+  @apply gap-1.5 px-3 py-1.5 text-[13px] [&_svg]:size-3.5;
+}

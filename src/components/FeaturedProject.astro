@@ -1,0 +1,44 @@
+---
+import type { FeaturedProject } from '../data/projects';
+import ProjectLinks from './ProjectLinks.astro';
+import ProjectMedia from './ProjectMedia.astro';
+
+interface Props {
+  project: FeaturedProject;
+}
+
+const { project } = Astro.props;
+const titleId = `${project.id}-title`;
+// Las capturas sin `src` solo se muestran en desarrollo.
+const media = project.media?.filter((item) => item.src || import.meta.env.DEV) ?? [];
+---
+
+<!-- En mobile los links van al final; desde sm quedan a la derecha del título. -->
+<article aria-labelledby={titleId} class="grid sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-x-6">
+  <h3 id={titleId} class="font-serif text-2xl font-medium">{project.name}</h3>
+  <div class="order-last mt-5 sm:order-0 sm:mt-0">
+    <ProjectLinks links={project.links} />
+  </div>
+
+  <div class="sm:col-span-2">
+    <p class="mt-1 text-muted">
+      {project.tagline}<span class="text-subtle"> · {project.meta}</span>
+    </p>
+
+    <p class="mt-5 leading-relaxed text-pretty">{project.problem}</p>
+    <ul class="mt-4 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-muted marker:text-line-strong">
+      {project.highlights.map((highlight) => <li>{highlight}</li>)}
+    </ul>
+    <p class="mt-5 text-sm leading-relaxed text-subtle">{project.stack.join(' · ')}</p>
+
+    {
+      media.length > 0 && (
+        <div class="mt-8 flex items-end gap-4 sm:gap-6">
+          {media.map((item) => (
+            <ProjectMedia media={item} />
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>

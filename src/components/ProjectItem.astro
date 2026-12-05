@@ -1,0 +1,24 @@
+---
+import type { Project } from '../data/projects';
+import ProjectLinks from './ProjectLinks.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const titleId = `${project.id}-title`;
+---
+
+<!-- En mobile los links van al final; desde sm quedan a la derecha del título. -->
+<article aria-labelledby={titleId} class="grid sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-x-6">
+  <h3 id={titleId} class="font-serif text-xl font-medium">{project.name}</h3>
+  <div class="order-last mt-3 sm:order-0 sm:mt-0">
+    <ProjectLinks links={project.links} />
+  </div>
+  <div class="sm:col-span-2">
+    <p class="text-muted">{project.tagline}</p>
+    <p class="mt-2 text-[15px] leading-relaxed text-pretty">{project.description}</p>
+    <p class="mt-2 text-sm text-subtle">{project.stack.join(' · ')}</p>
+  </div>
+</article>

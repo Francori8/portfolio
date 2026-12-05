@@ -1,14 +1,12 @@
 ---
-    import BtnNav from "./BtnNav.astro"
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
 ---
 
-
-<footer >
-    <div class="w-full mx-auto max-w-screen-xl p-4 md:flex md:items-center md:justify-between">
-      <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">© 2024. Franco Orizonte</span>
-    <ul class="flex flex-wrap items-center mt-3 text-sm font-medium text-gray-500 dark:text-gray-400 sm:mt-0">
-        <BtnNav href="#" title="Inicio"/>
-        <BtnNav href="mailto:francoorizonte@gmail.com" title="Contacto"/>
-    </ul>
-    </div>
+<footer class="mx-auto max-w-4xl px-5 sm:px-8">
+  <div class="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line py-8 text-sm text-subtle">
+    <p>© {year} {site.name} · {site.location}</p>
+    <a href={site.sourceRepo} class="link" target="_blank" rel="noopener noreferrer">Código fuente</a>
+  </div>
 </footer>

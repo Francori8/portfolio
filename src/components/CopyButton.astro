@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  value: string;
+  label?: string;
+}
+
+const { value, label = 'Copiar' } = Astro.props;
+---
+
+<button type="button" class="group btn-outline btn-sm" data-copy={value} aria-label={`${label}: ${value}`}>
+  <span class="inline-flex items-center gap-1.5 group-data-copied:hidden">
+    <Icon name="copy" />
+    {label}
+  </span>
+  <span class="hidden items-center gap-1.5 text-accent group-data-copied:inline-flex">
+    <Icon name="check" />
+    Copiado
+  </span>
+</button>
+
+<script>
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback para contextos sin Clipboard API (http, navegadores viejos).
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      return copied;
+    }
+  }
+
+  // Región aria-live compartida para anunciar el resultado a lectores de pantalla.
+  const status = document.createElement('p');
+  status.className = 'sr-only';
+  status.setAttribute('aria-live', 'polite');
+  document.body.append(status);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy ?? '';
+      const copied = await copyText(value);
+      status.textContent = copied ? `${value} copiado al portapapeles` : 'No se pudo copiar';
+      if (!copied) return;
+
+      button.dataset.copied = '';
+      clearTimeout(timer);
+      timer = setTimeout(() => delete button.dataset.copied, 2000);
+    });
+  });
+</script>
