@@ -1,30 +1,42 @@
 ---
-import { tandaflow } from '../data/experience';
+import { experience } from '../data/experience';
 import Section from './Section.astro';
 ---
 
 <Section id="experiencia" title="Experiencia">
-  <article aria-labelledby="tandaflow-title">
-    <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-      <h3 id="tandaflow-title" class="font-serif text-2xl font-medium">{tandaflow.name}</h3>
-      <p class="text-sm text-subtle tabular-nums">{tandaflow.period}</p>
-    </header>
-    <p class="mt-1 text-muted">{tandaflow.role}</p>
+  <div class="divide-y divide-line">
+    {
+      experience.map((job) => (
+        <article aria-labelledby={`${job.id}-title`} class="py-10 first:pt-0 last:pb-0">
+          <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h3 id={`${job.id}-title`} class="font-serif text-2xl font-medium">
+              {job.name}
+            </h3>
+            <p class="text-sm text-subtle tabular-nums">{job.period}</p>
+          </header>
+          {job.role && <p class="mt-1 text-muted">{job.role}</p>}
 
-    <p class="mt-5 leading-relaxed text-pretty">{tandaflow.summary}</p>
-    <ul class="mt-3 list-disc space-y-1 pl-5 leading-relaxed marker:text-line-strong">
-      {tandaflow.scope.map((item) => <li>{item}</li>)}
-    </ul>
+          <p class:list={['leading-relaxed text-pretty', job.role ? 'mt-5' : 'mt-2']}>{job.summary}</p>
+          {job.scope && (
+            <ul class="mt-3 list-disc space-y-1 pl-5 leading-relaxed marker:text-line-strong">
+              {job.scope.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
 
-    <dl class="mt-6 grid gap-x-6 gap-y-2 text-[15px] sm:grid-cols-[9rem_1fr]">
-      {
-        tandaflow.stack.map((group) => (
-          <>
-            <dt class="text-subtle">{group.group}</dt>
-            <dd class="mb-2 text-muted sm:mb-0">{group.items.join(', ')}</dd>
-          </>
-        ))
-      }
-    </dl>
-  </article>
+          {job.stack && (
+            <dl class="mt-6 grid gap-x-6 gap-y-2 text-[15px] sm:grid-cols-[9rem_1fr]">
+              {job.stack.map((group) => (
+                <>
+                  <dt class="text-subtle">{group.group}</dt>
+                  <dd class="mb-2 text-muted sm:mb-0">{group.items.join(', ')}</dd>
+                </>
+              ))}
+            </dl>
+          )}
+        </article>
+      ))
+    }
+  </div>
 </Section>

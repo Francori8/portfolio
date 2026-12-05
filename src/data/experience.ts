@@ -1,4 +1,15 @@
-export const tandaflow = {
+export interface Job {
+  id: string;
+  name: string;
+  period: string;
+  role?: string;
+  summary: string;
+  scope?: string[];
+  stack?: { group: string; items: string[] }[];
+}
+
+const tandaflow: Job = {
+  id: 'tandaflow',
   name: 'Tandaflow',
   period: '2025 – hoy',
   role: 'Desarrollador full-stack, uno de los tres autores principales',
@@ -21,6 +32,15 @@ export const tandaflow = {
     },
   ],
 };
+
+const talawa: Job = {
+  id: 'talawa',
+  name: 'Talawa',
+  period: 'Abr – May 2025',
+  summary: 'Migración de una interfaz mobile a una interfaz web.',
+};
+
+export const experience: Job[] = [tandaflow, talawa];
 
 export const teaching = [
   {
